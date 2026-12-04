@@ -91,4 +91,4 @@ Implementação do princípio do menor privilégio com criação de perfis espec
  
  ## 👩‍💻 Autoria
 
-Desenvolvido por **Isabela Ferreira** — Curso Técnico em Desenvolvimento de Sistemas (2º Semestre - LIMA).
+Desenvolvido por **Isabela Ferreira** — Curso Técnico em Desenvolvimento de Sistemas (2º Semestre - BCD).
