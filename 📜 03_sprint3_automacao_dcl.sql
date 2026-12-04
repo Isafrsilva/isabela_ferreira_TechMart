@@ -11,6 +11,7 @@ USE db_TechMart;
 -- Parte 3.1: Automação de Processos Comerciais
 -- =============================================
 
+DROP PROCEDURE IF EXISTS sp_aplicar_desconto_categoria;
 -- 1. Campanha Promocional Automatizada
 DELIMITER //
 
@@ -25,7 +26,7 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'ERRO: O desconto deve ser maior que 0% e no máximo 50%.';
     ELSE
-        UPDATE produtos
+        UPDATE produto
         SET preco_unitario = preco_unitario * (1 - (p_percentual_desconto / 100))
         WHERE id_categoria = p_id_categoria; -- Confira se na sua tabela é id_categoria ou id_categorias
 
@@ -141,13 +142,13 @@ GRANT ALL PRIVILEGES ON db_techmart.* TO 'admin_dba'@'localhost' WITH GRANT OPTI
 -- 2. Grente comercial 
 CREATE USER 'gerente_comercial'@'localhost' IDENTIFIED BY 'Gerente@2026';
 GRANT SELECT ON db_techmart.* TO 'gerente_comercial'@'localhost';
-GRANT INSERT, UPDATE ON db_techmart.produtos TO 'gerente_comercial'@'localhost';
+GRANT INSERT, UPDATE ON db_techmart.produto TO 'gerente_comercial'@'localhost';
 GRANT EXECUTE ON PROCEDURE db_techmart.sp_aplicar_desconto_categoria TO 'gerente_comercial'@'localhost';
 GRANT EXECUTE ON FUNCTION db_techmart.fn_classificar_fidelidade_cliente TO 'gerente_comercial'@'localhost';
 
 -- 3. Operador de Caixa
 CREATE USER 'operador_pdv'@'localhost' IDENTIFIED BY 'Pdv@2026';
-GRANT SELECT ON db_techmart.produtos TO 'operador_pdv'@'localhost';
+GRANT SELECT ON db_techmart.produto TO 'operador_pdv'@'localhost';
 GRANT SELECT ON db_techmart.clientes TO 'operador_pdv'@'localhost';
 GRANT SELECT, INSERT ON db_techmart.pedidos TO 'operador_pdv'@'localhost';
 GRANT SELECT, INSERT ON db_techmart.itens_pedido TO 'operador_pdv'@'localhost';
@@ -155,6 +156,6 @@ GRANT SELECT, INSERT ON db_techmart.itens_pedido TO 'operador_pdv'@'localhost';
 FLUSH PRIVILEGES;
 
 -- 4. Ajuste de auditoria 
-REVOKE INSERT, UPDATE ON db_techmart.produtos FROM 'gerente_comercial'@'localhost';
+REVOKE INSERT, UPDATE ON db_techmart.produto FROM 'gerente_comercial'@'localhost';
 
 FLUSH PRIVILEGES;
